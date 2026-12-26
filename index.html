@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="description" content="A personal portfolio and a little corner of the internet.">
+  <title>Sooraj — Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #0b1120;
+      --ink: #f2f5fc;
+      --muted: #a7b3c9;
+      --quiet: #8390a9;
+      --glass: rgba(255,255,255,.065);
+      --glass-strong: rgba(255,255,255,.09);
+      --line: rgba(226,235,255,.16);
+      --accent: #9dcaff;
+      --accent-2: #c5a5ff;
+      --shadow: 0 24px 70px rgba(0,0,0,.26);
+      --radius: 26px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --page: #eef1f7;
+      --ink: #354054;
+      --muted: #66748b;
+      --quiet: #8390a3;
+      --glass: rgba(255,255,255,.66);
+      --glass-strong: rgba(255,255,255,.8);
+      --line: rgba(255,255,255,.8);
+      --accent: #6f91df;
+      --accent-2: #9c7cdb;
+      --shadow: 0 24px 70px rgba(61,74,112,.12);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 18% 0%, rgba(86,112,232,.2), transparent 38rem),
+        radial-gradient(ellipse at 90% 78%, rgba(161,120,255,.16), transparent 35rem),
+        var(--page);
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    button, a, input { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible, [contenteditable="true"]:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .site-shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .site-header {
+      height: 94px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; gap: 31px; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 9px;
+      min-height: 39px; padding: 0 14px; border: 1px solid var(--line);
+      border-radius: 999px; background: var(--glass); cursor: pointer;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      font-size: 12px; transition: transform .18s, background .18s;
+    }
+    .theme-toggle:hover { transform: translateY(-1px); background: var(--glass-strong); }
+    .dog-toggle-icon { width: 52px; height: 50px; overflow: visible; flex: 0 0 auto; }
+    .dog-asleep, .dog-awake { transform-box: fill-box; transform-origin: 50% 85%; }
+    .dog-asleep { display: block; animation: puppy-breathe 2.8s ease-in-out infinite; }
+    .dog-awake { display: none; animation: puppy-wake .36s ease-out both; }
+    html[data-theme="light"] .dog-asleep { display: none; }
+    html[data-theme="light"] .dog-awake { display: block; }
+    .dog-tail { transform-box: fill-box; transform-origin: 15% 65%; }
+    html[data-theme="light"] .dog-tail { animation: puppy-wag .34s ease-in-out infinite alternate; }
+    .dog-ear { transform-box: fill-box; transform-origin: center top; }
+    html[data-theme="light"] .dog-ear { animation: puppy-ear .7s ease-in-out infinite alternate; }
+    .dog-zzz { opacity: .8; animation: float-zzz 1.8s ease-in-out infinite; }
+    .dog-eye-blink { transform-box: fill-box; transform-origin: center; animation: puppy-blink 4.2s ease-in-out infinite; }
+    html[data-theme="dark"] .dog-eye-blink { animation: none; }
+    .theme-label { white-space: nowrap; }
+    @keyframes puppy-breathe { 50% { transform: translateY(1px) scaleY(.99); } }
+    @keyframes puppy-wake { from { opacity: .65; transform: translateY(3px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes puppy-wag { to { transform: rotate(24deg); } }
+    @keyframes puppy-ear { to { transform: rotate(-4deg); } }
+    @keyframes puppy-blink { 0%, 45%, 49%, 100% { transform: scaleY(1); } 47% { transform: scaleY(.12); } }
+    @keyframes float-zzz { 50% { opacity: .4; transform: translateY(-2px); } }
+
+    main { padding: 53px 0 25px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; color: var(--muted);
+      font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #79d4b0; box-shadow: 0 0 12px rgba(121,212,176,.5); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(290px, .75fr); gap: 22px; margin-top: 21px; }
+    .glass {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        linear-gradient(138deg, rgba(224,239,255,.14), rgba(153,187,255,.045) 27%, rgba(255,255,255,.018) 58%, rgba(177,149,255,.09)),
+        rgba(16,25,44,.48);
+      border: 1px solid rgba(226,235,255,.3);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 0 rgba(255,255,255,.08), 0 24px 70px rgba(0,0,0,.3);
+      backdrop-filter: blur(38px) saturate(190%) brightness(1.12);
+      -webkit-backdrop-filter: blur(38px) saturate(190%) brightness(1.12);
+      transition: border-color .25s ease, box-shadow .25s ease;
+    }
+    .glass:hover { border-color: rgba(215,230,255,.4); box-shadow: inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(255,255,255,.08), 0 26px 74px rgba(0,0,0,.34), 0 0 30px rgba(132,165,255,.055); }
+    .glass::after {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+      background:
+        linear-gradient(118deg, rgba(255,255,255,.32), rgba(255,255,255,.065) 8%, transparent 23%, transparent 69%, rgba(191,176,255,.14) 86%, transparent),
+        radial-gradient(ellipse at 12% 0%, rgba(196,225,255,.2), transparent 43%),
+        linear-gradient(180deg, rgba(255,255,255,.08), transparent 17%);
+      opacity: .8;
+      mix-blend-mode: screen;
+    }
+    html[data-theme="light"] .glass {
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.78), rgba(255,255,255,.42) 43%, rgba(238,244,255,.36) 67%, rgba(218,211,255,.4)),
+        rgba(234,239,249,.32);
+      border-color: rgba(255,255,255,.94);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(111,128,171,.08), 0 24px 70px rgba(61,74,112,.12);
+    }
+    html[data-theme="light"] .glass::after { background: linear-gradient(118deg, rgba(255,255,255,.9), rgba(255,255,255,.18) 9%, transparent 25%, transparent 68%, rgba(177,163,255,.18) 87%, transparent), radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.5), transparent 44%); }
+    .intro-card { min-height: 520px; padding: 30px 34px 26px; border-radius: var(--radius); position: relative; overflow: hidden; }
+    .intro-card::before {
+      content: ""; position: absolute; width: 370px; height: 370px; right: -155px; top: 54px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(133,160,255,.12), transparent 70%); pointer-events: none;
+    }
+    .assistant-card::before {
+      content: ""; position: absolute; width: 190px; height: 190px; top: -118px; right: -55px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(160,194,255,.2), rgba(183,160,255,.07) 36%, transparent 72%);
+      filter: blur(3px); pointer-events: none;
+    }
+    .profile-row { display: flex; align-items: center; gap: 21px; margin: 27px 0 29px; position: relative; }
+    .avatar-wrap { position: relative; flex: 0 0 auto; }
+    .avatar {
+      width: 94px; height: 94px; display: grid; place-items: center; overflow: hidden;
+      border-radius: 50%; background: rgba(255,255,255,.07); border: 1px solid var(--line);
+    }
+    .avatar svg { width: 45px; color: var(--muted); opacity: .7; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .upload-photo {
+      position: absolute; right: -3px; bottom: 0; width: 29px; height: 29px; border-radius: 50%;
+      display: grid; place-items: center; background: #293650; color: #e4edff; border: 1px solid rgba(208,225,255,.48); cursor: pointer;
+    }
+    html[data-theme="light"] .upload-photo { color: #53617b; background: white; }
+    .upload-photo svg { width: 14px; }
+    .profile-name {
+      display: inline-block; max-width: 100%; font-size: clamp(26px, 3vw, 36px);
+      font-weight: 620; letter-spacing: -1.3px; line-height: 1.1;
+    }
+    .edit-hint { display: block; color: var(--quiet); font-size: 12px; margin-top: 9px; }
+    h1 { margin: 0; font-size: clamp(31px, 4vw, 45px); line-height: 1.14; letter-spacing: -1.8px; font-weight: 590; position: relative; }
+    .intro-copy { color: var(--muted); max-width: 520px; line-height: 1.75; font-size: 14px; margin: 18px 0 26px; }
+    .section-label { color: var(--quiet); font-size: 10px; font-weight: 650; letter-spacing: 1.6px; margin: 0 0 13px; }
+    .social-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .social-link {
+      width: 49px; height: 49px; display: grid; place-items: center; border-radius: 16px;
+      text-decoration: none; color: var(--ink); background: var(--glass-strong); border: 1px solid var(--line);
+      box-shadow: inset 0 1px rgba(255,255,255,.13), 0 8px 18px rgba(0,0,0,.08);
+      transition: transform .18s, box-shadow .18s, background .18s, color .18s, border-color .18s;
+    }
+    .social-link:hover, .social-link:focus-visible { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0,0,0,.16), inset 0 1px rgba(255,255,255,.2); }
+    .social-link[data-social="Instagram"]:hover, .social-link[data-social="Instagram"]:focus-visible {
+      color: #e85c91; border-color: rgba(235,90,145,.48);
+      background: linear-gradient(135deg, rgba(252,175,69,.2), rgba(225,48,108,.19), rgba(131,58,180,.22));
+    }
+    .social-link[data-social="WhatsApp"]:hover, .social-link[data-social="WhatsApp"]:focus-visible {
+      color: #25d366; border-color: rgba(37,211,102,.5); background: rgba(37,211,102,.16);
+    }
+    .social-link[data-social="GitHub"]:hover, .social-link[data-social="GitHub"]:focus-visible {
+      color: #f0f6fc; border-color: rgba(240,246,252,.45); background: #24292f;
+    }
+    html[data-theme="light"] .social-link[data-social="GitHub"]:hover,
+    html[data-theme="light"] .social-link[data-social="GitHub"]:focus-visible {
+      color: #fff; background: #24292f;
+    }
+    .social-link[data-email-link]:hover, .social-link[data-email-link]:focus-visible {
+      color: #ea4335; border-color: rgba(234,67,53,.45); background: rgba(234,67,53,.12);
+    }
+    .social-link[data-email-link]:hover svg path:nth-of-type(1),
+    .social-link[data-email-link]:focus-visible svg path:nth-of-type(1) { stroke: #4285f4; }
+    .social-link[data-email-link]:hover svg path:nth-of-type(2),
+    .social-link[data-email-link]:focus-visible svg path:nth-of-type(2) { stroke: #ea4335; }
+    .social-link[data-email-link]:hover svg path:nth-of-type(3),
+    .social-link[data-email-link]:focus-visible svg path:nth-of-type(3) { stroke: #34a853; }
+    .social-link[data-email-link]:hover svg path:nth-of-type(4),
+    .social-link[data-email-link]:focus-visible svg path:nth-of-type(4) { stroke: #fbbc04; }
+    .social-link:active { transform: translateY(1px) scale(.96); }
+    .social-link svg { width: 19px; height: 19px; }
+    .scroll-cue { display: flex; align-items: center; gap: 9px; color: var(--quiet); font-size: 11px; margin-top: 25px; }
+    .scroll-cue svg { width: 16px; height: 16px; }
+
+    .side-column { display: grid; gap: 18px; align-content: start; }
+    .assistant-card { border-radius: 23px; padding: 25px; }
+    .assistant-card h2 { font-size: 19px; font-weight: 570; letter-spacing: -.45px; margin: 0 0 11px; }
+    .assistant-card p { color: var(--muted); font-size: 13px; line-height: 1.65; margin: 0; }
+    .assistant-head { display: flex; align-items: center; gap: 13px; margin-bottom: 18px; }
+    .agent-mark {
+      width: 43px; height: 43px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 15px;
+      background: linear-gradient(140deg, rgba(136,206,255,.32), rgba(188,151,255,.28));
+      border: 1px solid var(--line); overflow: hidden; position: relative;
+    }
+    .agent-mark img { width: 100%; height: 100%; object-fit: cover; }
+    .agent-mark svg { width: 20px; color: var(--ink); }
+    .assistant-head h2 { margin: 0; }
+    .assistant-head p { font-size: 11px; margin-top: 3px; }
+    .agent-upload { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; text-align: left; cursor: pointer; border-radius: 15px; border: 1px solid var(--line); background: rgba(0,0,0,.09); color: var(--ink); }
+    html[data-theme="light"] .agent-upload { background: rgba(255,255,255,.55); }
+    .agent-upload strong { display: block; font-size: 11px; font-weight: 560; }
+    .agent-upload small { display: block; color: var(--quiet); font-size: 10px; margin-top: 4px; }
+    .site-footer { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 24px 0 31px; color: var(--quiet); font-size: 11px; }
+    .site-footer a { text-decoration: none; }
+    .site-footer a:hover { color: var(--muted); }
+    .assistant-fab {
+      position: fixed; right: 24px; bottom: 22px; display: inline-flex; align-items: center; gap: 10px;
+      padding: 11px 16px 11px 11px; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(35,45,68,.88); color: #f2f5fc; box-shadow: 0 12px 38px rgba(0,0,0,.24);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); cursor: pointer; z-index: 4;
+      transition: transform .18s;
+    }
+    html[data-theme="light"] .assistant-fab { background: rgba(255,255,255,.88); color: #354054; }
+    .assistant-fab:hover { transform: translateY(-2px); }
+    .fab-icon { width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(140deg, #91d5ff, #bba2ff); color: #fff; }
+    .fab-icon svg { width: 13px; }
+    .assistant-fab span:last-child { font-size: 12px; }
+
+    .chat-panel {
+      position: fixed; z-index: 5; right: 24px; bottom: 82px; width: min(360px, calc(100vw - 32px));
+      border: 1px solid var(--line); border-radius: 22px; padding: 17px; background: color-mix(in srgb, var(--page) 75%, transparent);
+      box-shadow: var(--shadow); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    }
+    .chat-panel[hidden] { display: none; }
+    .chat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .chat-top strong { font-size: 13px; }
+    .close-chat { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--glass-strong); cursor: pointer; font-size: 18px; }
+    .demo-note { color: var(--quiet); font-size: 10px; line-height: 1.5; margin: 0 0 13px; }
+    .chat-log { min-height: 55px; max-height: 170px; overflow: auto; display: grid; gap: 8px; margin-bottom: 12px; }
+    .chat-message { max-width: 90%; padding: 9px 11px; border-radius: 13px; background: var(--glass-strong); font-size: 11px; line-height: 1.5; }
+    .chat-message.user { justify-self: end; background: rgba(130,163,255,.2); }
+    .chat-form { display: flex; gap: 8px; }
+    .chat-form input { width: 100%; min-width: 0; color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; font-size: 11px; }
+    .chat-form button { border: 0; border-radius: 12px; padding: 0 13px; background: linear-gradient(120deg, #81c9ff, #b99aff); color: #10172a; font-size: 11px; font-weight: 650; cursor: pointer; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; z-index: 8; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass-strong); box-shadow: var(--shadow); color: var(--ink); font-size: 12px; transition: opacity .2s, transform .2s; }
+    .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+    .light-trail { position: fixed; left: 50vw; top: 50vh; width: 150px; height: 150px; border-radius: 50%; pointer-events: none; z-index: 0; opacity: 0; background: radial-gradient(circle, rgba(139,192,255,.12), transparent 68%); transform: translate(-50%,-50%); transition: opacity .3s; }
+    [hidden] { display: none !important; }
+    @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      body:hover .light-trail { opacity: 1; }
+    }
+    @media (max-width: 760px) {
+      .site-shell { width: min(100% - 32px, 560px); }
+      .site-header { height: 78px; }
+      .nav { gap: 15px; }
+      .theme-toggle { min-height: 35px; padding: 0 11px; font-size: 11px; }
+      main { padding-top: 32px; }
+      .layout { grid-template-columns: 1fr; gap: 15px; margin-top: 17px; }
+      .intro-card { min-height: 0; padding: 23px 22px 22px; }
+      .profile-row { margin: 24px 0 25px; gap: 16px; }
+      .avatar { width: 79px; height: 79px; }
+      .avatar svg { width: 38px; }
+      h1 { font-size: clamp(29px, 8vw, 39px); }
+      .intro-copy { font-size: 13px; }
+      .side-column { gap: 14px; }
+      .assistant-card { padding: 21px; }
+      .site-footer { align-items: flex-start; flex-direction: column; padding-bottom: 82px; }
+      .assistant-fab { right: 16px; bottom: 15px; }
+      .chat-panel { right: 16px; bottom: 72px; }
+    }
+    @media (max-width: 390px) {
+      .site-shell { width: calc(100% - 24px); }
+      .nav { gap: 10px; }
+      .theme-toggle { gap: 7px; padding: 0 9px; }
+      .dog-toggle-icon { width: 46px; height: 45px; }
+      .theme-label { display: none; }
+      .intro-card { padding-inline: 18px; }
+      .profile-name { font-size: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="light-trail" aria-hidden="true"></div>
+  <header class="site-shell site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">
+        <svg class="dog-toggle-icon" viewBox="0 0 120 118" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="puppy-fur" x1="25" y1="12" x2="91" y2="104" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FFFDF8"/><stop offset=".55" stop-color="#FFF5E7"/><stop offset="1" stop-color="#E9D5B8"/>
+            </linearGradient>
+            <linearGradient id="puppy-ear-fur" x1="14" y1="15" x2="39" y2="51" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#F5E3C9"/><stop offset="1" stop-color="#D3B893"/>
+            </linearGradient>
+            <radialGradient id="puppy-muzzle" cx="0" cy="0" r="1" gradientTransform="matrix(0 20 -25 0 60 41)" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FFFCF7"/><stop offset="1" stop-color="#F0DFC7"/>
+            </radialGradient>
+            <linearGradient id="puppy-tongue" x1="60" y1="54" x2="60" y2="67" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FF9D9F"/><stop offset="1" stop-color="#E76E7D"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="59" cy="109" rx="36" ry="5" fill="#070B15" fill-opacity=".16"/>
+          <g class="dog-awake">
+            <path class="dog-tail" d="M28 76c-14-1-20-10-14-19 3-4 8-5 12-2" stroke="url(#puppy-ear-fur)" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="37" cy="85" rx="22" ry="18" fill="url(#puppy-fur)" stroke="#D9C6AB" stroke-width="1.3"/>
+            <ellipse cx="82" cy="85" rx="22" ry="18" fill="url(#puppy-fur)" stroke="#D9C6AB" stroke-width="1.3"/>
+            <path d="M29 66c0-12 11-20 31-20s32 8 32 22v24c0 8-6 13-14 13H43c-8 0-14-5-14-13V66Z" fill="url(#puppy-fur)" stroke="#D9C6AB" stroke-width="1.5"/>
+            <path d="M44 57c4-5 10-7 16-7s12 2 16 7v43H44V57Z" fill="#FFFCF7" fill-opacity=".84"/>
+            <path d="M40 78v23c0 5 4 8 9 8h4V79m13 0v30h4c5 0 9-3 9-8V78" fill="url(#puppy-fur)" stroke="#D9C6AB" stroke-width="1.3"/>
+            <path d="M41 101c2-3 7-3 10 0 1 1 1 4 0 6H39c-.5-2 0-5 2-6Zm29 0c3-3 8-3 10 0 2 1 2.5 4 2 6H69c-1-2 0-5 1-6Z" fill="#FFFBF4" stroke="#D9C6AB" stroke-width="1.2"/>
+            <path d="M48 104h.1m3.3 0h.1m21 0h.1m3.3 0h.1" stroke="#BCA88E" stroke-width="1" stroke-linecap="round"/>
+            <path class="dog-ear" d="M39 22C32 8 17 9 13 22c-4 13 2 29 14 34 8 3 13-4 13-13L39 22Zm42 0C88 8 103 9 107 22c4 13-2 29-14 34-8 3-13-4-13-13l1-21Z" fill="url(#puppy-ear-fur)" stroke="#C9AF8B" stroke-width="1.4"/>
+            <path d="M60 10c-18 0-30 12-30 30 0 17 12 31 30 31s30-14 30-31C90 22 78 10 60 10Z" fill="url(#puppy-fur)" stroke="#D9C6AB" stroke-width="1.5"/>
+            <path d="M43 37c2.4-2.3 5.4-2.3 7.8 0m19.4 0c2.4-2.3 5.4-2.3 7.8 0" stroke="#9E8167" stroke-width="1.4" stroke-linecap="round"/>
+            <g class="dog-eye-blink">
+              <ellipse cx="47" cy="42" rx="4.3" ry="5.5" fill="#FFFDF9"/>
+              <ellipse cx="47.6" cy="42.5" rx="2.8" ry="4" fill="#3C2A22"/>
+              <circle cx="48.6" cy="40.8" r="1.15" fill="white"/>
+              <ellipse cx="73" cy="42" rx="4.3" ry="5.5" fill="#FFFDF9"/>
+              <ellipse cx="73.6" cy="42.5" rx="2.8" ry="4" fill="#3C2A22"/>
+              <circle cx="74.6" cy="40.8" r="1.15" fill="white"/>
+            </g>
+            <ellipse cx="60" cy="53" rx="16" ry="11" fill="url(#puppy-muzzle)"/>
+            <ellipse cx="60" cy="49" rx="6.4" ry="4.5" fill="#3C302C"/>
+            <path d="M56.5 48.5c1.4-2.2 5.6-2.2 7 0" stroke="#817067" stroke-width="1.1" stroke-linecap="round"/>
+            <path d="M60 53.1v3m0 0c-2.5 3-6.4 2.2-8.2-.5m8.2.5c2.5 3 6.4 2.2 8.2-.5" stroke="#8E7060" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M55 58c2.8 1.6 7.2 1.6 10 0 2.4 2.6 2 7.5-1 9.5-2 1.4-6 1.4-8 0-3-2-3.4-6.9-1-9.5Z" fill="url(#puppy-tongue)" stroke="#CF6975" stroke-width=".8"/>
+            <path d="M60 59.5v5.5" stroke="#C95E6D" stroke-width=".9" stroke-linecap="round"/>
+            <path d="M42 64c4 2 8 2 12 0m12 0c4 2 8 2 12 0" stroke="#F0DFC7" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+          <g class="dog-asleep">
+            <path d="M28 77c-12 0-18-8-13-16 3-4 8-4 12-1" stroke="url(#puppy-ear-fur)" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="38" cy="85" rx="22" ry="18" fill="url(#puppy-fur)" stroke="#D9C6AB" stroke-width="1.3"/>
+            <ellipse cx="82" cy="85" rx="22" ry="18" fill="url(#puppy-fur)" stroke="#D9C6AB" stroke-width="1.3"/>
+            <path d="M29 69c0-11 11-19 31-19s32 8 32 21v22c0 8-6 13-14 13H43c-8 0-14-5-14-13V69Z" fill="url(#puppy-fur)" stroke="#D9C6AB" stroke-width="1.5"/>
+            <path d="M44 59c4-5 10-7 16-7s12 2 16 7v42H44V59Z" fill="#FFFCF7" fill-opacity=".8"/>
+            <path d="M40 80v21c0 5 4 8 9 8h4V81m13 0v28h4c5 0 9-3 9-8V80" fill="url(#puppy-fur)" stroke="#D9C6AB" stroke-width="1.3"/>
+            <path d="M41 101c2-3 7-3 10 0 1 1 1 4 0 6H39c-.5-2 0-5 2-6Zm29 0c3-3 8-3 10 0 2 1 2.5 4 2 6H69c-1-2 0-5 1-6Z" fill="#FFFBF4" stroke="#D9C6AB" stroke-width="1.2"/>
+            <path class="dog-ear" d="M39 24C31 10 17 10 13 23c-4 13 2 29 14 34 8 3 13-4 13-13L39 24Zm42 0C89 10 103 10 107 23c4 13-2 29-14 34-8 3-13-4-13-13l1-20Z" fill="url(#puppy-ear-fur)" stroke="#C9AF8B" stroke-width="1.4"/>
+            <path d="M60 13c-18 0-30 12-30 30 0 17 12 31 30 31s30-14 30-31C90 25 78 13 60 13Z" fill="url(#puppy-fur)" stroke="#D9C6AB" stroke-width="1.5"/>
+            <path d="M40 43c2.5 3 5.5 3 8 0m24 0c2.5 3 5.5 3 8 0" stroke="#806955" stroke-width="1.8" stroke-linecap="round"/>
+            <ellipse cx="60" cy="55" rx="16" ry="11" fill="url(#puppy-muzzle)"/>
+            <path d="M56.5 50.5c1.4-2.2 5.6-2.2 7 0" stroke="#817067" stroke-width="1.1" stroke-linecap="round"/>
+            <path d="M60 54v3m0 0c-2.5 3-6.4 2.2-8.2-.5m8.2.5c2.5 3 6.4 2.2 8.2-.5" stroke="#8E7060" stroke-width="1.4" stroke-linecap="round"/>
+            <ellipse cx="60" cy="50.7" rx="6.4" ry="4.5" fill="#3C302C"/>
+            <path d="M56.5 50.3c1.4-2.1 5.6-2.1 7 0" stroke="#817067" stroke-width="1" stroke-linecap="round"/>
+            <g class="dog-zzz" fill="#B8C7DF" font-family="system-ui, sans-serif" font-weight="700">
+              <text x="78" y="30" font-size="9">z</text><text x="87" y="23" font-size="8">z</text><text x="97" y="16" font-size="7">z</text><text x="106" y="9" font-size="6">z</text>
+            </g>
+          </g>
+        </svg>
+        <span id="themeLabel">Sleeping</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="site-shell" id="portfolio">
+    <div class="layout">
+      <section class="glass intro-card" aria-labelledby="introTitle">
+        <div class="eyebrow"><span class="status-dot"></span> OPEN TO IDEAS</div>
+        <div class="profile-row">
+          <div class="avatar-wrap">
+            <div class="avatar" id="avatar" aria-label="Profile photo placeholder">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="16" r="9" fill="currentColor"/><path d="M7 43c1.7-10.2 7.6-15.5 17-15.5S39.3 32.8 41 43" fill="currentColor"/></svg>
+            </div>
+          </div>
+          <div>
+            <span class="profile-name" id="profileName">Sooraj</span>
+            <span class="edit-hint">Personal work, collected in one place.</span>
+          </div>
+        </div>
+        <h1 id="introTitle">A little space for everything I create.</h1>
+        <p class="intro-copy" id="introCopy">Selected work, good ideas, and the things I'm curious about. A small corner of the internet, made entirely my own.</p>
+        <div id="social">
+          <p class="section-label">FIND ME AROUND THE WEB</p>
+          <div class="social-row">
+            <a class="social-link" href="#social" data-social="Instagram" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor"/></svg>
+            </a>
+            <a class="social-link" href="#social" data-social="WhatsApp" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.7a8.1 8.1 0 0 1-12 7.1L4 20l1.2-3.8A8.1 8.1 0 1 1 20 11.7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.1c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4 0 .5l-.5.7c-.2.2-.2.4 0 .6.4.7 1.1 1.4 1.8 1.8.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1-.6 1.3-.4.4-1 .6-1.5.5-1.1-.1-2.4-.7-3.7-1.8-1.1-1-2-2.4-2.2-3.5-.1-.7.1-1.4.5-1.8Z" fill="currentColor"/></svg>
+            </a>
+            <a class="social-link" href="#social" data-social="GitHub" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.9.1-.6.4-1.1.6-1.3-2.2-.3-4.4-1.1-4.4-4.8 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5.2 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.7-2.2 4.5-4.4 4.8.3.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5Z"/></svg>
+            </a>
+            <a class="social-link" href="#social" data-email-link aria-label="Email Sooraj at soorajenzo1@gmail.com" title="Email Sooraj">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="scroll-cue"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor"/><path d="M10 6v8m-3-3 3 3 3-3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg> A little more below</div>
+      </section>
+
+      <aside class="side-column">
+        <section class="glass assistant-card" aria-labelledby="assistantTitle">
+          <div class="assistant-head">
+            <div class="agent-mark" id="agentMark" aria-label="Custom assistant logo placeholder">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5a5 5 0 0 1 4.9 6.1c-.6 2-2.3 2.6-2.8 4.3M12 17.4v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6 4.5a8.6 8.6 0 1 0 12 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </div>
+            <div><h2 id="assistantTitle">Ask AI</h2><p id="assistantDescription">A friendly assistant for your questions.</p></div>
+          </div>
+          <p class="edit-hint">Questions welcome. Ask about this portfolio.</p>
+        </section>
+      </aside>
+    </div>
+    <footer class="site-footer">
+      <span>Created by Sooraj.</span>
+    </footer>
+  </main>
+
+  <button class="assistant-fab" id="assistantFab" type="button" aria-expanded="false" aria-controls="chatPanel">
+    <span class="fab-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12c3-5 11-5 14 0-3 5-11 5-14 0Z" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="#7584d8"/></svg></span>
+    <span>Ask me anything</span>
+  </button>
+  <section class="chat-panel" id="chatPanel" aria-label="AI assistant demo" hidden>
+    <div class="chat-top"><strong>Ask AI</strong><button class="close-chat" id="closeChat" type="button" aria-label="Close assistant">×</button></div>
+    <p class="demo-note">When connected, questions go to Google Gemini. Don't share sensitive information.</p>
+    <div class="chat-log" id="chatLog" aria-live="polite"><div class="chat-message">Hi! Ask me about Sooraj's portfolio.</div></div>
+    <form class="chat-form" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Ask a question…" aria-label="Your question"><button type="submit">Send</button></form>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toast = document.getElementById("toast");
+      let toastTimer;
+      let supabaseClient = null;
+      let profile = {
+        id: "main",
+        name: "Sooraj",
+        headline: "A little space for everything I create.",
+        intro: "Selected work, good ideas, and the things I'm curious about. A small corner of the internet, made entirely my own.",
+        instagram_url: "https://www.instagram.com/sooorajjjj",
+        whatsapp_url: "https://wa.me/917356211870?text=From%20your%20website",
+        github_url: "https://github.com/Sooorajjjj",
+        contact_email: "soorajenzo1@gmail.com",
+        assistant_title: "Ask AI",
+        assistant_description: "A friendly assistant for your questions.",
+        profile_photo_url: "",
+        agent_logo_url: ""
+      };
+
+      const showToast = (message) => {
+        toast.textContent = message;
+        toast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("visible"), 3200);
+      };
+      const setTheme = (theme) => {
+        root.dataset.theme = theme;
+        document.getElementById("themeLabel").textContent = theme === "dark" ? "Sleeping" : "Awake";
+        document.getElementById("themeToggle").setAttribute(
+          "aria-label",
+          theme === "dark" ? "Wake the dog and switch to light mode" : "Put the dog to sleep and switch to dark mode"
+        );
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0b1120" : "#eef1f7";
+        localStorage.setItem("portfolio-theme", theme);
+      };
+      setTheme(localStorage.getItem("portfolio-theme") || "dark");
+      const playPuppyBarks = () => {
+        const AudioContextClass = window.AudioContext;
+        if (!AudioContextClass) return;
+        const audio = new AudioContextClass();
+        const now = audio.currentTime;
+        [0, 0.2].forEach((offset, index) => {
+          const start = now + offset;
+          const voice = audio.createOscillator();
+          const voiceGain = audio.createGain();
+          const filter = audio.createBiquadFilter();
+          voice.type = "triangle";
+          voice.frequency.setValueAtTime(index === 0 ? 390 : 440, start);
+          voice.frequency.exponentialRampToValueAtTime(175, start + 0.13);
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(1050, start);
+          filter.frequency.exponentialRampToValueAtTime(520, start + 0.14);
+          voiceGain.gain.setValueAtTime(0.001, start);
+          voiceGain.gain.linearRampToValueAtTime(0.13, start + 0.018);
+          voiceGain.gain.exponentialRampToValueAtTime(0.001, start + 0.16);
+          voice.connect(filter).connect(voiceGain).connect(audio.destination);
+          voice.start(start);
+          voice.stop(start + 0.17);
+        });
+        window.setTimeout(() => audio.close(), 550);
+      };
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const waking = root.dataset.theme === "dark";
+        if (waking) playPuppyBarks();
+        setTheme(waking ? "light" : "dark");
+      });
+
+      const avatar = document.getElementById("avatar");
+      const agentMark = document.getElementById("agentMark");
+      const avatarPlaceholder = avatar.innerHTML;
+      const agentPlaceholder = agentMark.innerHTML;
+      const displayImage = (element, url, placeholder, alt) => {
+        element.replaceChildren();
+        if (!url) {
+          element.innerHTML = placeholder;
+          return;
+        }
+        const image = document.createElement("img");
+        image.src = url;
+        image.alt = alt;
+        image.referrerPolicy = "no-referrer";
+        element.append(image);
+      };
+      const safeWebUrl = (value) => {
+        if (!value) return "";
+        try {
+          const parsed = new URL(value);
+          return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "";
+        } catch {
+          return "";
+        }
+      };
+      const renderProfile = () => {
+        document.getElementById("profileName").textContent = profile.name || "Sooraj";
+        document.getElementById("introTitle").textContent = profile.headline || "";
+        document.getElementById("introCopy").textContent = profile.intro || "";
+        document.getElementById("assistantTitle").textContent = profile.assistant_title || "Ask AI";
+        document.getElementById("assistantDescription").textContent = profile.assistant_description || "";
+        document.querySelector(".chat-top strong").textContent = profile.assistant_title || "Ask AI";
+        document.querySelector("#assistantFab span:last-child").textContent = profile.assistant_title || "Ask AI";
+        document.title = `${profile.name || "Sooraj"} — Portfolio`;
+        displayImage(avatar, profile.profile_photo_url || "./assets/sooraj-profile.jpg", avatarPlaceholder, "Profile photo");
+        displayImage(agentMark, profile.agent_logo_url, agentPlaceholder, "Assistant logo");
+        document.querySelectorAll("[data-social]").forEach((link) => {
+          const field = `${link.dataset.social.toLowerCase()}_url`;
+          const url = safeWebUrl(profile[field] || "");
+          link.href = url || "#social";
+          link.target = url ? "_blank" : "";
+          link.rel = url ? "noopener noreferrer" : "";
+          link.dataset.configured = String(Boolean(url));
+        });
+        const emailLink = document.querySelector("[data-email-link]");
+        emailLink.href = profile.contact_email ? `mailto:${profile.contact_email}` : "#social";
+        emailLink.dataset.configured = String(Boolean(profile.contact_email));
+      };
+
+      const updateProfileFromRow = (row) => {
+        if (!row) return;
+        profile = { ...profile, ...row };
+        renderProfile();
+      };
+
+      const config = window.PORTFOLIO_SUPABASE_CONFIG || {};
+      const configured = Boolean(config.url && config.anonKey && window.supabase && window.supabase.createClient);
+      if (configured) {
+        supabaseClient = window.supabase.createClient(config.url, config.anonKey);
+      }
+
+      const loadPublicProfile = async () => {
+        if (!supabaseClient) return;
+        const { data, error } = await supabaseClient.from("portfolio_profile").select("*").eq("id", "main").maybeSingle();
+        if (error) {
+          console.error("Could not load public portfolio profile:", error.message);
+          showToast("Portfolio settings could not be loaded from the database.");
+          return;
+        }
+        if (data) updateProfileFromRow(data);
+      };
+
+      document.querySelectorAll("[data-social], [data-email-link]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          if (link.dataset.configured !== "true") {
+            event.preventDefault();
+            showToast("This contact link hasn't been added yet.");
+          }
+        });
+      });
+      const panel = document.getElementById("chatPanel");
+      const fab = document.getElementById("assistantFab");
+      const toggleChat = (open) => {
+        panel.hidden = !open;
+        fab.setAttribute("aria-expanded", String(open));
+        if (open) document.getElementById("chatInput").focus();
+      };
+      fab.addEventListener("click", () => toggleChat(panel.hidden));
+      document.getElementById("closeChat").addEventListener("click", () => toggleChat(false));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !panel.hidden) toggleChat(false);
+      });
+      document.getElementById("chatForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const input = document.getElementById("chatInput");
+        const value = input.value.trim();
+        if (!value) return;
+        if (value.length > 1500) {
+          showToast("Please keep your question under 1,500 characters.");
+          return;
+        }
+        const log = document.getElementById("chatLog");
+        const userMessage = document.createElement("div");
+        userMessage.className = "chat-message user";
+        userMessage.textContent = value;
+        log.append(userMessage);
+        const reply = document.createElement("div");
+        reply.className = "chat-message";
+        log.append(reply);
+        input.value = "";
+        log.scrollTop = log.scrollHeight;
+        if (!supabaseClient) {
+          reply.textContent = "The AI assistant isn't connected yet. The site owner needs to configure Supabase and the Gemini function.";
+          return;
+        }
+        reply.textContent = "Thinking…";
+        const portfolioContext = [
+          `Name: ${profile.name || "Sooraj"}`,
+          `Headline: ${profile.headline || ""}`,
+          `Introduction: ${profile.intro || ""}`,
+        ].join("\n").slice(0, 1800);
+        supabaseClient.functions.invoke("portfolio-assistant", {
+          body: { question: value, portfolioContext }
+        }).then(({ data, error }) => {
+          if (error) throw error;
+          if (!data || typeof data.answer !== "string" || !data.answer.trim()) {
+            throw new Error("The AI service returned an empty answer.");
+          }
+          reply.textContent = data.answer;
+        }).catch((error) => {
+          console.error("AI assistant request failed:", error.message);
+          reply.textContent = "I couldn't reach the AI assistant just now. Please try again later.";
+        }).finally(() => {
+          log.scrollTop = log.scrollHeight;
+        });
+      });
+      const trail = document.querySelector(".light-trail");
+      const positionTrail = (x, y) => {
+        trail.style.left = `${Math.min(Math.max(x, 75), Math.max(75, document.documentElement.clientWidth - 75))}px`;
+        trail.style.top = `${Math.min(Math.max(y, 75), Math.max(75, window.innerHeight - 75))}px`;
+      };
+      window.addEventListener("pointermove", (event) => {
+        positionTrail(event.clientX, event.clientY);
+      }, { passive: true });
+      window.addEventListener("resize", () => {
+        positionTrail(Number.parseFloat(trail.style.left) || window.innerWidth / 2, Number.parseFloat(trail.style.top) || window.innerHeight / 2);
+      }, { passive: true });
+
+      renderProfile();
+      loadPublicProfile();
+    })();
+  </script>
+</body>
+</html>

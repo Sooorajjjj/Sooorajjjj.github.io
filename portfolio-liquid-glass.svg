@@ -1,0 +1,315 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="backdrop" x1="120" y1="50" x2="1490" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111725"/>
+      <stop offset=".52" stop-color="#080D17"/>
+      <stop offset="1" stop-color="#171628"/>
+    </linearGradient>
+    <radialGradient id="ambientA" cx="0" cy="0" r="1" gradientTransform="matrix(700 390 -355 637 450 100)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#526EEA" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#526EEA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ambientB" cx="0" cy="0" r="1" gradientTransform="matrix(500 430 -390 453 1395 720)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A177FF" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#A177FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="74" y1="161" x2="1137" y2="878" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".12"/>
+      <stop offset=".48" stop-color="#B8C7EE" stop-opacity=".055"/>
+      <stop offset="1" stop-color="#B4A6FF" stop-opacity=".085"/>
+    </linearGradient>
+    <linearGradient id="glassPanel" x1="281" y1="387" x2="825" y2="753" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#C5D4FF" stop-opacity=".035"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="103" y1="170" x2="1116" y2="867" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".49"/>
+      <stop offset=".35" stop-color="#B6D7FF" stop-opacity=".12"/>
+      <stop offset=".72" stop-color="#CFBFFF" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="bluePurple" x1="516" y1="493" x2="634" y2="607" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#83C9FF"/>
+      <stop offset=".52" stop-color="#8D9FFF"/>
+      <stop offset="1" stop-color="#CE9DFF"/>
+    </linearGradient>
+    <linearGradient id="buttonGlass" x1="378" y1="667" x2="613" y2="734" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A1D5FF" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#B8A0FF" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="phoneShell" x1="1231" y1="237" x2="1519" y2="822" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDFEFF"/>
+      <stop offset="1" stop-color="#D9DDE7"/>
+    </linearGradient>
+    <linearGradient id="lightCard" x1="1260" y1="355" x2="1486" y2="764" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".91"/>
+      <stop offset="1" stop-color="#F4F6FC" stop-opacity=".86"/>
+    </linearGradient>
+    <linearGradient id="lightBlue" x1="1323" y1="425" x2="1422" y2="524" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A9DFFF"/>
+      <stop offset=".55" stop-color="#BBC6FF"/>
+      <stop offset="1" stop-color="#E3C9FF"/>
+    </linearGradient>
+    <filter id="shadow" x="22" y="106" width="1170" height="840" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feGaussianBlur in="BackgroundImageFix" stdDeviation="18"/>
+      <feComposite in2="SourceAlpha" operator="in" result="blur"/>
+      <feColorMatrix in="blur" values="0 0 0 0 0.015 0 0 0 0 0.025 0 0 0 0 0.08 0 0 0 .58 0"/>
+      <feBlend in2="SourceGraphic" result="effect1"/>
+    </filter>
+    <filter id="phoneShadow" x="1187" y="200" width="375" height="674" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="softBlur" x="0" y="0" width="1600" height="1000" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="32"/>
+    </filter>
+    <filter id="smallShadow" x="330" y="637" width="335" height="128" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#5476E8" flood-opacity=".28"/>
+    </filter>
+    <clipPath id="browserClip"><rect x="57" y="144" width="1104" height="742" rx="27"/></clipPath>
+    <clipPath id="phoneClip"><rect x="1221" y="231" width="300" height="615" rx="40"/></clipPath>
+  </defs>
+
+  <!-- Atmospheric presentation backdrop -->
+  <rect width="1600" height="1000" fill="url(#backdrop)"/>
+  <rect width="1600" height="1000" fill="url(#ambientA)"/>
+  <rect width="1600" height="1000" fill="url(#ambientB)"/>
+  <ellipse cx="693" cy="922" rx="500" ry="36" fill="#4465E7" fill-opacity=".12" filter="url(#softBlur)"/>
+  <ellipse cx="1372" cy="862" rx="180" ry="32" fill="#A184FF" fill-opacity=".16" filter="url(#softBlur)"/>
+
+  <!-- Quiet presentation labels -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="64" y="77" fill="#E9EEFF" font-size="12" font-weight="650" letter-spacing="2.8">PERSONAL PORTFOLIO</text>
+    <text x="64" y="101" fill="#8C99B5" font-size="12" font-weight="400" letter-spacing=".15">A considered home for everything you make.</text>
+    <g transform="translate(1378 59)">
+      <circle cx="7" cy="7" r="3" fill="#83D9C1"/>
+      <text x="19" y="11" fill="#A9B4C9" font-size="11" font-weight="500" letter-spacing=".8">RESPONSIVE BY DESIGN</text>
+    </g>
+  </g>
+
+  <!-- Desktop browser frame -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="135" width="1122" height="760" rx="31" fill="#171D2A" fill-opacity=".88" stroke="#FFFFFF" stroke-opacity=".22"/>
+    <rect x="57" y="144" width="1104" height="742" rx="27" fill="#0C1220"/>
+  </g>
+  <g clip-path="url(#browserClip)">
+    <rect x="57" y="144" width="1104" height="742" fill="#0B1120"/>
+    <rect x="57" y="144" width="1104" height="742" fill="url(#ambientA)" opacity=".55"/>
+    <ellipse cx="947" cy="448" rx="290" ry="240" fill="#626FE5" fill-opacity=".11" filter="url(#softBlur)"/>
+
+    <!-- Browser chrome -->
+    <rect x="57" y="144" width="1104" height="54" fill="#FFFFFF" fill-opacity=".035"/>
+    <path d="M57 198H1161" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <circle cx="83" cy="171" r="5" fill="#FF716D" fill-opacity=".9"/>
+    <circle cx="101" cy="171" r="5" fill="#F5C45E" fill-opacity=".9"/>
+    <circle cx="119" cy="171" r="5" fill="#66D39B" fill-opacity=".9"/>
+    <rect x="432" y="158" width="350" height="26" rx="13" fill="#FFFFFF" fill-opacity=".055" stroke="#FFFFFF" stroke-opacity=".08"/>
+    <path d="M447 168.5V166a3 3 0 0 1 6 0v2.5m-7 0h8v6h-8v-6Z" stroke="#91A0BB" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="464" y="175" fill="#9BA8BF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">your-portfolio.site</text>
+    <circle cx="1131" cy="171" r="3" fill="#6F7D98"/>
+
+    <!-- Site header -->
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+      <text x="101" y="241" fill="#F5F7FF" font-size="15" font-weight="650" letter-spacing="-.3">folio<span fill="#8CBFFF">.</span></text>
+      <text x="101" y="257" fill="#8390AA" font-size="8" letter-spacing="1.5">A PERSONAL SPACE</text>
+      <g fill="#AEB8CD" font-size="11" font-weight="500">
+        <text x="746" y="239">Portfolio</text>
+        <text x="824" y="239">Social</text>
+        <text x="883" y="239">About</text>
+      </g>
+      <path d="M741 250H789" stroke="#90B9FF" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="964" y="220" width="148" height="36" rx="18" fill="#FFFFFF" fill-opacity=".075" stroke="#FFFFFF" stroke-opacity=".18"/>
+      <circle cx="987" cy="238" r="8" fill="#FFDA93" fill-opacity=".19"/>
+      <path d="M987 232.8v10.4m-5.2-5.2h10.4" stroke="#FFD98B" stroke-width="1.3" stroke-linecap="round"/>
+      <text x="1002" y="242" fill="#E2E8F7" font-size="10" font-weight="520">Dark / Light</text>
+      <path d="m1098 235 3 3 3-3" stroke="#AAB6CC" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M91 276H1126" stroke="#FFFFFF" stroke-opacity=".09"/>
+    </g>
+
+    <!-- Main introduction glass card -->
+    <rect x="91" y="302" width="680" height="436" rx="28" fill="url(#glass)" stroke="url(#edge)" stroke-opacity=".62"/>
+    <path d="M110 304c111-12 249-10 365 0" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="1.2" stroke-linecap="round"/>
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+      <rect x="124" y="333" width="95" height="24" rx="12" fill="#FFFFFF" fill-opacity=".07" stroke="#FFFFFF" stroke-opacity=".12"/>
+      <circle cx="139" cy="345" r="3" fill="#89D8BE"/>
+      <text x="149" y="349" fill="#C5D0E5" font-size="9" font-weight="550" letter-spacing=".5">OPEN TO IDEAS</text>
+
+      <!-- Editable portrait placeholder -->
+      <circle cx="171" cy="425" r="48" fill="#111A2B" fill-opacity=".55" stroke="#E4EDFF" stroke-opacity=".35" stroke-width="1.2"/>
+      <circle cx="171" cy="425" r="41" fill="#FFFFFF" fill-opacity=".035" stroke="#FFFFFF" stroke-opacity=".12"/>
+      <circle cx="171" cy="414" r="11" fill="#C8D6F1" fill-opacity=".36"/>
+      <path d="M149 448c2-13 10-20 22-20s20 7 22 20" fill="#C8D6F1" fill-opacity=".28"/>
+      <circle cx="207" cy="458" r="11" fill="#27344D" stroke="#AFC9FF" stroke-opacity=".45"/>
+      <path d="M207 453v10m-5-5h10" stroke="#C9DAFF" stroke-width="1.2" stroke-linecap="round"/>
+      <text x="233" y="416" fill="#F7F8FC" font-size="31" font-weight="580" letter-spacing="-1.1">Your Name</text>
+      <text x="234" y="439" fill="#A4B1C9" font-size="11" font-weight="450">Add your portrait &amp; name</text>
+
+      <text x="124" y="505" fill="#F1F4FC" font-size="28" font-weight="560" letter-spacing="-.8">A little space for</text>
+      <text x="124" y="540" fill="#F1F4FC" font-size="28" font-weight="560" letter-spacing="-.8">everything I create.</text>
+      <text x="125" y="571" fill="#AAB6CA" font-size="12" font-weight="400">Selected work, good ideas, and the things I'm curious about.</text>
+      <text x="125" y="589" fill="#AAB6CA" font-size="12" font-weight="400">A small corner of the internet, made entirely my own.</text>
+
+      <text x="125" y="625" fill="#8D9AB1" font-size="9" font-weight="600" letter-spacing="1.4">FIND ME AROUND THE WEB</text>
+      <!-- Glass social controls -->
+      <g filter="url(#smallShadow)">
+        <rect x="123" y="642" width="51" height="51" rx="16" fill="#FFFFFF" fill-opacity=".09" stroke="#FFFFFF" stroke-opacity=".24"/>
+        <rect x="183" y="642" width="51" height="51" rx="16" fill="#FFFFFF" fill-opacity=".09" stroke="#FFFFFF" stroke-opacity=".24"/>
+        <rect x="243" y="642" width="51" height="51" rx="16" fill="#FFFFFF" fill-opacity=".09" stroke="#FFFFFF" stroke-opacity=".24"/>
+        <rect x="303" y="642" width="51" height="51" rx="16" fill="#FFFFFF" fill-opacity=".09" stroke="#FFFFFF" stroke-opacity=".24"/>
+      </g>
+      <!-- Instagram-style glyph -->
+      <rect x="139" y="657" width="19" height="19" rx="5.6" stroke="#E8EDFC" stroke-width="1.7"/>
+      <circle cx="148.5" cy="666.5" r="4.3" stroke="#E8EDFC" stroke-width="1.6"/>
+      <circle cx="155" cy="660" r="1.1" fill="#E8EDFC"/>
+      <!-- LinkedIn-style glyph -->
+      <text x="198" y="675" fill="#E8EDFC" font-family="Arial, sans-serif" font-size="18" font-weight="700">in</text>
+      <!-- Github-style abstract mark -->
+      <path d="M268.5 658.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.9.1-.6.4-1.1.6-1.3-2.2-.3-4.4-1.1-4.4-4.8 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5.2 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.7-2.2 4.5-4.4 4.8.3.3.7.9.7 1.8v2.6c0 .3.2.6.7.5a9.5 9.5 0 0 0-3-18.5Z" fill="#E8EDFC" fill-rule="evenodd"/>
+      <!-- Email -->
+      <path d="M318 660h21v15h-21z" rx="3" stroke="#E8EDFC" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="m319 661 9.5 8 9.5-8" stroke="#E8EDFC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="373" y="661" fill="#8794AB" font-size="10">Tap to connect</text>
+      <path d="M373 669h92" stroke="#A1B3D4" stroke-opacity=".3"/>
+
+      <!-- Scroll cue -->
+      <circle cx="124" cy="718" r="8" stroke="#AAB9D3" stroke-opacity=".6"/>
+      <path d="M124 714v6m-2-2 2 2 2-2" stroke="#C2D0E7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="139" y="721" fill="#8C99B1" font-size="9">A little more below</text>
+    </g>
+
+    <!-- Secondary cards -->
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+      <rect x="795" y="302" width="331" height="200" rx="24" fill="url(#glassPanel)" stroke="#FFFFFF" stroke-opacity=".19"/>
+      <path d="M812 304c51-8 119-8 169 0" stroke="#FFFFFF" stroke-opacity=".19" stroke-linecap="round"/>
+      <text x="823" y="336" fill="#AEB9CE" font-size="9" font-weight="600" letter-spacing="1.6">A LITTLE ABOUT THIS SPACE</text>
+      <text x="823" y="371" fill="#F0F3FB" font-size="18" font-weight="550" letter-spacing="-.3">Made to feel like you.</text>
+      <text x="823" y="397" fill="#A6B2C7" font-size="11">A flexible home for your work, links,</text>
+      <text x="823" y="414" fill="#A6B2C7" font-size="11">and whatever comes next.</text>
+      <rect x="823" y="443" width="121" height="30" rx="15" fill="#FFFFFF" fill-opacity=".055" stroke="#FFFFFF" stroke-opacity=".12"/>
+      <text x="840" y="462" fill="#C8D3E7" font-size="9" font-weight="500">EDIT YOUR SPACE</text>
+      <path d="m926 455 4 3-4 3" stroke="#B6C7E4" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <rect x="795" y="522" width="331" height="216" rx="24" fill="url(#glassPanel)" stroke="#FFFFFF" stroke-opacity=".19"/>
+      <circle cx="840" cy="568" r="23" fill="url(#bluePurple)" fill-opacity=".17" stroke="#BDD2FF" stroke-opacity=".33"/>
+      <path d="M835 564.5a5 5 0 1 1 9.8 1.4c-.5 1.7-2.3 2.3-2.8 4.1m-2.1 3.8h.1" stroke="#D8E5FF" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M829 550c-4 4-6 10-5 15" stroke="#C7B5FF" stroke-opacity=".75" stroke-width="1.2" stroke-linecap="round"/>
+      <text x="823" y="613" fill="#F0F3FB" font-size="17" font-weight="560">Ask AI</text>
+      <text x="823" y="634" fill="#A6B2C7" font-size="10">A friendly assistant, here for your questions.</text>
+      <rect x="823" y="655" width="275" height="53" rx="17" fill="#101726" fill-opacity=".62" stroke="#FFFFFF" stroke-opacity=".13"/>
+      <circle cx="845" cy="681" r="13" fill="url(#bluePurple)" fill-opacity=".75"/>
+      <path d="M841 681c2-4 6-4 8 0-2 4-6 4-8 0Z" fill="#F4F4FF"/>
+      <circle cx="845" cy="681" r="1.2" fill="#7084E8"/>
+      <text x="867" y="677" fill="#8996AE" font-size="9">Your assistant's logo</text>
+      <text x="867" y="692" fill="#C8D2E5" font-size="10" font-weight="500">Upload your own logo</text>
+      <circle cx="1080" cy="681" r="11" fill="#FFFFFF" fill-opacity=".08"/>
+      <path d="m1077 678 3 3 3-3m-3 3v5" stroke="#CAD7EE" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Games teaser -->
+      <rect x="795" y="758" width="331" height="66" rx="19" fill="#FFFFFF" fill-opacity=".035" stroke="#FFFFFF" stroke-opacity=".12"/>
+      <rect x="812" y="774" width="34" height="34" rx="11" fill="#FFFFFF" fill-opacity=".055" stroke="#FFFFFF" stroke-opacity=".11"/>
+      <path d="M822 788h14m-7-7v14" stroke="#A8B5CB" stroke-opacity=".65" stroke-width="1.3" stroke-linecap="round"/>
+      <text x="860" y="786" fill="#E2E7F2" font-size="11" font-weight="540">Games — coming soon</text>
+      <text x="860" y="802" fill="#818EA6" font-size="9">A little play, later on.</text>
+      <rect x="1031" y="778" width="74" height="20" rx="10" fill="#FFFFFF" fill-opacity=".06"/>
+      <text x="1045" y="792" fill="#9AA6BC" font-size="8" font-weight="600" letter-spacing=".6">SOON</text>
+    </g>
+
+    <!-- Floating assistant affordance -->
+    <g>
+      <rect x="957" y="838" width="171" height="36" rx="18" fill="#242D44" fill-opacity=".92" stroke="#D5E0FF" stroke-opacity=".25"/>
+      <circle cx="977" cy="856" r="10" fill="url(#bluePurple)"/>
+      <path d="M973 856c2-3.5 6-3.5 8 0-2 3.5-6 3.5-8 0Z" fill="#F6F5FF"/>
+      <text x="995" y="860" fill="#EDF1FC" font-size="10" font-weight="540" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Ask me anything</text>
+      <path d="m1112 853 4 3-4 3" stroke="#D7E1F7" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Fine pointer light trail -->
+    <path d="M617 810c28-22 44-53 72-61 20-6 41 8 61-4 16-9 24-29 44-34" stroke="#8ECFFF" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M617 810c28-22 44-53 72-61 20-6 41 8 61-4 16-9 24-29 44-34" stroke="#B3A0FF" stroke-opacity=".25" stroke-width="5" stroke-linecap="round" filter="url(#softBlur)"/>
+    <circle cx="617" cy="810" r="4.5" fill="#DBF5FF" fill-opacity=".82"/>
+    <circle cx="617" cy="810" r="10" stroke="#B1D7FF" stroke-opacity=".32"/>
+
+    <!-- Footer -->
+    <text x="94" y="856" fill="#7D8AA2" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9">Thoughtfully yours.</text>
+    <text x="793" y="856" fill="#7D8AA2" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9">Ready to publish  ·  GitHub Pages or Netlify</text>
+  </g>
+  <rect x="57.5" y="144.5" width="1103" height="741" rx="26.5" stroke="url(#edge)" stroke-opacity=".5"/>
+
+  <!-- Smartphone light-mode adaptation -->
+  <g filter="url(#phoneShadow)" opacity=".58">
+    <rect x="1221" y="231" width="300" height="615" rx="40" fill="#A6A9B8"/>
+  </g>
+  <rect x="1212" y="222" width="318" height="633" rx="48" fill="url(#phoneShell)" stroke="#FFFFFF" stroke-opacity=".78" stroke-width="1.4"/>
+  <rect x="1221" y="231" width="300" height="615" rx="40" fill="#F4F6FA"/>
+  <g clip-path="url(#phoneClip)">
+    <rect x="1221" y="231" width="300" height="615" fill="#F4F6FA"/>
+    <ellipse cx="1459" cy="357" rx="159" ry="154" fill="#DCDFFF" fill-opacity=".58"/>
+    <ellipse cx="1290" cy="470" rx="100" ry="118" fill="#DBF1FF" fill-opacity=".55"/>
+    <path d="M1221 360c69-53 114-82 300-54v-75h-300v129Z" fill="#FFFFFF" fill-opacity=".32"/>
+    <!-- Status / speaker -->
+    <rect x="1324" y="241" width="91" height="19" rx="9.5" fill="#1B2130"/>
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+      <text x="1243" y="270" fill="#313A4B" font-size="9" font-weight="650">9:41</text>
+      <path d="M1470 264h12m-10-3v3m4-5v5m4-7v7" stroke="#414B5C" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M1491 262h13v7h-13z" stroke="#414B5C" stroke-width="1" rx="1.5"/>
+      <rect x="1493" y="264" width="8" height="3" rx="1" fill="#414B5C"/>
+      <text x="1244" y="304" fill="#384255" font-size="13" font-weight="700" letter-spacing="-.25">folio<span fill="#789AEF">.</span></text>
+      <text x="1244" y="316" fill="#929AAD" font-size="7" letter-spacing="1.25">A PERSONAL SPACE</text>
+      <rect x="1436" y="286" width="64" height="28" rx="14" fill="#FFFFFF" fill-opacity=".8" stroke="#DDE2EC"/>
+      <circle cx="1452" cy="300" r="7" fill="#F5CF75" fill-opacity=".3"/>
+      <path d="M1452 296v8m-4-4h8" stroke="#C19635" stroke-width="1" stroke-linecap="round"/>
+      <text x="1463" y="303" fill="#536075" font-size="8" font-weight="560">Light</text>
+
+      <!-- Light-mode profile -->
+      <rect x="1240" y="335" width="262" height="286" rx="25" fill="url(#lightCard)" stroke="#FFFFFF" stroke-opacity=".92"/>
+      <rect x="1255" y="351" width="81" height="21" rx="10.5" fill="#EEF2F8" stroke="#E3E8F1"/>
+      <circle cx="1268" cy="361.5" r="2.6" fill="#64B995"/>
+      <text x="1277" y="365" fill="#728096" font-size="7.5" font-weight="600" letter-spacing=".45">OPEN TO IDEAS</text>
+      <circle cx="1371" cy="421" r="40" fill="#E9EDF5" stroke="#D4DCE9"/>
+      <circle cx="1371" cy="411" r="9" fill="#AAB6C9"/>
+      <path d="M1353 441c2-11 8-17 18-17s16 6 18 17" fill="#AAB6C9"/>
+      <circle cx="1400" cy="449" r="9" fill="#FFFFFF" stroke="#D7DEEB"/>
+      <path d="M1400 445v8m-4-4h8" stroke="#8193B4" stroke-width="1.1" stroke-linecap="round"/>
+      <text x="1371" y="481" fill="#354054" font-size="19" font-weight="620" letter-spacing="-.55" text-anchor="middle">Your Name</text>
+      <text x="1371" y="497" fill="#8993A5" font-size="8" text-anchor="middle">Add your portrait &amp; name</text>
+      <text x="1371" y="532" fill="#344054" font-size="18" font-weight="590" letter-spacing="-.5" text-anchor="middle">A little space for</text>
+      <text x="1371" y="555" fill="#344054" font-size="18" font-weight="590" letter-spacing="-.5" text-anchor="middle">everything I create.</text>
+      <text x="1371" y="577" fill="#7B879B" font-size="8.3" text-anchor="middle">Work, ideas &amp; the things I'm curious about.</text>
+
+      <!-- Mobile social -->
+      <text x="1245" y="650" fill="#8691A4" font-size="8" font-weight="650" letter-spacing="1.15">FIND ME AROUND THE WEB</text>
+      <rect x="1243" y="663" width="46" height="45" rx="15" fill="#FFFFFF" fill-opacity=".82" stroke="#DCE2ED"/>
+      <rect x="1299" y="663" width="46" height="45" rx="15" fill="#FFFFFF" fill-opacity=".82" stroke="#DCE2ED"/>
+      <rect x="1355" y="663" width="46" height="45" rx="15" fill="#FFFFFF" fill-opacity=".82" stroke="#DCE2ED"/>
+      <rect x="1411" y="663" width="46" height="45" rx="15" fill="#FFFFFF" fill-opacity=".82" stroke="#DCE2ED"/>
+      <rect x="1257" y="676" width="18" height="18" rx="5" stroke="#67758D" stroke-width="1.5"/>
+      <circle cx="1266" cy="685" r="4" stroke="#67758D" stroke-width="1.4"/>
+      <circle cx="1272" cy="679" r="1" fill="#67758D"/>
+      <text x="1310" y="694" fill="#67758D" font-family="Arial, sans-serif" font-size="17" font-weight="700">in</text>
+      <path d="M1378 676a9 9 0 1 0 0 18c.5 0 .7-.2.7-.6v-2c-2.5.6-3.1-1-3.1-1-.4-1-1-1.3-1-1.3-.8-.5.1-.5.1-.5.9.1 1.3.9 1.3.9.8 1.3 2.1 1 2.7.8.1-.6.3-1 .6-1.2-2-.3-4-1-4-4.4 0-1 .3-1.8.9-2.4-.1-.3-.4-1.2.1-2.5 0 0 .7-.3 2.5.9a8.6 8.6 0 0 1 4.7 0c1.8-1.2 2.5-.9 2.5-.9.5 1.3.2 2.2.1 2.5.6.6.9 1.4.9 2.4 0 3.4-2 4.1-4 4.4.3.3.6.8.6 1.6v2.4c0 .3.2.5.7.4a9 9 0 0 0-1.3-17.5Z" fill="#67758D"/>
+      <path d="M1424 678h20v14h-20z" stroke="#67758D" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="m1425 679 9 7 9-7" stroke="#67758D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Mobile assistant, distinct from social controls -->
+      <rect x="1240" y="724" width="262" height="65" rx="19" fill="#FFFFFF" fill-opacity=".84" stroke="#DCE2EF"/>
+      <circle cx="1267" cy="756" r="16" fill="url(#lightBlue)"/>
+      <path d="M1262 756c2.5-4 7.5-4 10 0-2.5 4-7.5 4-10 0Z" fill="#FFFFFF"/>
+      <circle cx="1267" cy="756" r="1.2" fill="#8396D9"/>
+      <text x="1292" y="749" fill="#3C465A" font-size="10" font-weight="620">Ask AI</text>
+      <text x="1292" y="764" fill="#8993A5" font-size="8">Ask a question, anytime</text>
+      <path d="m1481 752 4 4-4 4" stroke="#8794AA" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="1244" y="816" fill="#8E98A8" font-size="8">Games — coming soon</text>
+      <circle cx="1496" cy="812" r="3" fill="#A6AFC0"/>
+      <!-- Home indicator -->
+      <rect x="1326" y="832" width="90" height="4" rx="2" fill="#323B4C" fill-opacity=".58"/>
+    </g>
+  </g>
+  <rect x="1221.5" y="231.5" width="299" height="614" rx="39.5" stroke="#FFFFFF" stroke-opacity=".8"/>
+  <path d="M1242 233c-11 7-16 17-17 31" stroke="#FFFFFF" stroke-opacity=".76" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Small responsive note -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="1231" y="899" fill="#B3BCD0" font-size="9" font-weight="550" letter-spacing=".75">SAME SPACE, ANY SCREEN</text>
+    <text x="1231" y="917" fill="#78849A" font-size="9">Desktop · iPhone · Android</text>
+  </g>
+</svg>
